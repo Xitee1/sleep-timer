@@ -67,7 +67,9 @@ fun ShizukuRequiredDialog(
             R.string.shizuku_action_open,
             {
                 val pm = context.packageManager
-                val intent = pm.getLaunchIntentForPackage("moe.shizuku.privileged.api")
+                val intent = ShizukuManager.MANAGER_PACKAGES.firstNotNullOfOrNull {
+                    pm.getLaunchIntentForPackage(it)
+                }
                 intent?.let {
                     it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                     context.startActivity(it)

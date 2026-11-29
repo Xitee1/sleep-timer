@@ -5,9 +5,11 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
-    <!-- Required on targetSdk 30+ for PackageManager.getPackageInfo() to see Shizuku. -->
+    <!-- Required on targetSdk 30+ for PackageManager.getPackageInfo() to see Shizuku.
+         Keep in sync with ShizukuManager.MANAGER_PACKAGES. -->
     <queries>
         <package android:name="moe.shizuku.privileged.api" />
+        <package android:name="af.shizuku.plus.api" />
     </queries>
 
     <application

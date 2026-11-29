@@ -88,15 +88,28 @@ class ShizukuManager @Inject constructor(
         return if (granted) State.Ready else State.PermissionRequired
     }
 
-    private fun isShizukuInstalled(): Boolean = try {
-        context.packageManager.getPackageInfo(SHIZUKU_PACKAGE, 0)
-        true
-    } catch (_: PackageManager.NameNotFoundException) {
-        false
+    private fun isShizukuInstalled(): Boolean = MANAGER_PACKAGES.any { pkg ->
+        try {
+            context.packageManager.getPackageInfo(pkg, 0)
+            true
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        }
     }
 
     companion object {
-        private const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
+        /**
+         * Packages of Shizuku manager apps whose server speaks the Shizuku API.
+         * Shizuku+ installs as its own package next to stock Shizuku; its
+         * Compat Hub and Drop-In builds use the stock package name instead.
+         * Shizuku+ comes first so the "open" action prefers the real manager
+         * over a Compat Hub occupying the stock package name.
+         * Every entry also needs a `<queries>` entry in the app manifest.
+         */
+        val MANAGER_PACKAGES = listOf(
+            "af.shizuku.plus.api",        // Shizuku+
+            "moe.shizuku.privileged.api", // stock Shizuku
+        )
         const val REQUEST_CODE = 9871
     }
 }
