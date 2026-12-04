@@ -15,4 +15,17 @@ interface IShellUserService {
     // The playing song, or null when nothing is playing or its length or position
     // is unknown.
     PlayingTrack playingTrack() = 2;
+
+    // Fades out every player on the media stream that is not in skipPlayerIds,
+    // starting elapsedMillis into a fade of durationMillis. Returns the ids of the
+    // players that carry the fade afterwards (skipPlayerIds included), or null when
+    // the players can't be reached.
+    int[] fadeOutPlayers(long durationMillis, long elapsedMillis, in int[] skipPlayerIds) = 3;
+
+    // Ramps the listed players from their current fade level back to full volume.
+    void fadeInPlayers(long durationMillis, in int[] playerIds) = 4;
+
+    // Removes this app's fades from every player. Returns false when the players
+    // can't be reached.
+    boolean resetPlayers() = 5;
 }

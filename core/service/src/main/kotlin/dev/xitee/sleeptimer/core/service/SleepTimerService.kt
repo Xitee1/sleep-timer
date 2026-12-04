@@ -239,11 +239,14 @@ class SleepTimerService : Service() {
 
         // Bind Shizuku's user service now instead of at expiry: the first bind spawns
         // a process, and during the expiry lookup the timer sits at zero, where "+"
-        // can't extend it.
+        // can't extend it. The Shizuku fade-out would likewise start late.
         serviceScope.launch {
             val settings = settingsRepository.settings.first()
             if (settings.stopMediaPlayback && settings.trackEndMaxWaitMinutes > 0) {
                 playingTrackReader.prepare(settings.trackEndMethod)
+            }
+            if (settings.stopMediaPlayback) {
+                mediaVolumeController.prepare(settings.fadeOutMethod)
             }
         }
     }
@@ -369,7 +372,10 @@ class SleepTimerService : Service() {
                     updateTimerState(TimerPhase.FADING_OUT)
                     lastNotifiedMinutes = Int.MIN_VALUE
                     notificationManager.updateNotification(0, stepMinutes, TimerPhase.FADING_OUT)
-                    mediaVolumeController.fadeOutAndPause(settings.fadeOutDurationSeconds)
+                    mediaVolumeController.fadeOutAndPause(
+                        settings.fadeOutDurationSeconds,
+                        settings.fadeOutMethod,
+                    )
                 }
                 TrackEnd.STOP_NOW -> mediaVolumeController.pauseMedia()
             }

@@ -34,6 +34,14 @@
     <string name="playback_description">Medienwiedergabe stoppen</string>
     <string name="fade_out_title">Fade-out-Dauer</string>
     <string name="fade_out_seconds">%d Sekunden</string>
+    <string name="fade_out_method_hold_to_change">%1$s · halten zum Ändern</string>
+    <string name="fade_out_shizuku_missing">Shizuku-Zugriff fehlt · tippen zum Beheben</string>
+    <string name="fade_out_change_method">Methode ändern</string>
+    <string name="fade_out_method_dialog_title">Ausblend-Methode</string>
+    <string name="fade_out_method_volume_steps_title">Lautstärkestufen</string>
+    <string name="fade_out_method_volume_steps_description">Senkt die Medienlautstärke des Systems Stufe für Stufe. Keine Einrichtung nötig, die Stufen können aber hörbar sein.</string>
+    <string name="fade_out_method_shizuku_title">Stufenlos über Shizuku</string>
+    <string name="fade_out_method_shizuku_description">Blendet die spielenden Apps über Shizuku stufenlos aus. Ohne Shizuku werden die Lautstärkestufen verwendet.</string>
     <string name="track_end_title">Lied zu Ende spielen</string>
     <string name="track_end_off">Aus</string>
     <string name="track_end_minutes">max. %d Min</string>
@@ -51,6 +59,7 @@
     <string name="notification_access_dialog_title">Benachrichtigungszugriff erforderlich</string>
     <string name="notification_access_body_required">Um die Liedlänge auf diese Weise auszulesen, erlaube „SleepTimer Liedlänge“ den Benachrichtigungszugriff in den Systemeinstellungen. SleepTimer nutzt ihn nur, um Länge und Position des laufenden Lieds zu lesen, und liest keine Benachrichtigungsinhalte.</string>
     <string name="shizuku_feature_track_end">Die Liedlänge auf diese Weise auszulesen erfordert Shizuku, da Android nur privilegierten Apps Einblick in die Mediensitzungen anderer Apps gewährt.</string>
+    <string name="shizuku_feature_fade_out">Ein stufenloses Ausblenden erfordert Shizuku, da Android nur privilegierten Apps erlaubt, die Lautstärke anderer Apps zu ändern.</string>
     <string name="step_minutes_title">+/− Schrittweite</string>
     <string name="step_minutes_value">%d Min</string>
     <string name="screen_title">Bildschirm</string>

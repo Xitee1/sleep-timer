@@ -6,6 +6,7 @@ const val TRACK_END_MAX_WAIT_MINUTES = 15
 data class UserSettings(
     val stopMediaPlayback: Boolean = true,
     val fadeOutDurationSeconds: Int = 30,
+    val fadeOutMethod: FadeOutMethod = FadeOutMethod.Default,
     val trackEndMethod: TrackEndMethod = TrackEndMethod.Default,
     // Longest rest of a song the timer waits for before fading out; 0 = off.
     val trackEndMaxWaitMinutes: Int = 5,

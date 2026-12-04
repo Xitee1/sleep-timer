@@ -1,6 +1,7 @@
 package dev.xitee.sleeptimer.core.data.repository
 
 import dev.xitee.sleeptimer.core.data.model.AutoRotateMode
+import dev.xitee.sleeptimer.core.data.model.FadeOutMethod
 import dev.xitee.sleeptimer.core.data.model.ScreenLockMethod
 import dev.xitee.sleeptimer.core.data.model.ThemeId
 import dev.xitee.sleeptimer.core.data.model.TrackEndMethod
@@ -11,6 +12,7 @@ interface SettingsRepository {
     val settings: Flow<UserSettings>
     suspend fun updateStopMediaPlayback(enabled: Boolean)
     suspend fun updateFadeOutDuration(seconds: Int)
+    suspend fun updateFadeOutMethod(method: FadeOutMethod)
     suspend fun updateTrackEndMethod(method: TrackEndMethod)
     suspend fun updateTrackEndMaxWaitMinutes(minutes: Int)
     suspend fun updateScreenOff(enabled: Boolean)

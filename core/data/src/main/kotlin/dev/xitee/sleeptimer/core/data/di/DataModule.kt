@@ -12,6 +12,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import dev.xitee.sleeptimer.core.data.repository.PlayerFadeRepository
+import dev.xitee.sleeptimer.core.data.repository.PlayerFadeRepositoryImpl
 import dev.xitee.sleeptimer.core.data.repository.SettingsRepository
 import dev.xitee.sleeptimer.core.data.repository.SettingsRepositoryImpl
 import dev.xitee.sleeptimer.core.data.repository.TimerRepository
@@ -41,6 +43,10 @@ abstract class DataBindingsModule {
     @Binds
     @Singleton
     abstract fun bindWidgetConfigRepository(impl: WidgetConfigRepositoryImpl): WidgetConfigRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPlayerFadeRepository(impl: PlayerFadeRepositoryImpl): PlayerFadeRepository
 }
 
 @Module
