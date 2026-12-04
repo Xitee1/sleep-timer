@@ -50,6 +50,32 @@ class ShellUserService(private val context: Context?) : IShellUserService.Stub()
         null
     }
 
+    override fun fadeOutPlayers(
+        durationMillis: Long,
+        elapsedMillis: Long,
+        skipPlayerIds: IntArray,
+    ): IntArray? = try {
+        PlayerShaper.fadeOut(durationMillis, elapsedMillis, skipPlayerIds)
+    } catch (t: Throwable) {
+        Log.e(TAG, "fading out the players failed", t)
+        null
+    }
+
+    override fun fadeInPlayers(durationMillis: Long, playerIds: IntArray) {
+        try {
+            PlayerShaper.fadeIn(durationMillis, playerIds)
+        } catch (t: Throwable) {
+            Log.e(TAG, "fading in the players failed", t)
+        }
+    }
+
+    override fun resetPlayers(): Boolean = try {
+        PlayerShaper.reset()
+    } catch (t: Throwable) {
+        Log.e(TAG, "resetting the players failed", t)
+        false
+    }
+
     private fun mediaSessionManager(): MediaSessionManager? {
         val context = context ?: return null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) registerMediaServiceManager()

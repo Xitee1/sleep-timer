@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.xitee.sleeptimer.core.data.model.AutoRotateMode
+import dev.xitee.sleeptimer.core.data.model.FadeOutMethod
 import dev.xitee.sleeptimer.core.data.model.MAX_TIMER_MINUTES
 import dev.xitee.sleeptimer.core.data.model.ScreenLockMethod
 import dev.xitee.sleeptimer.core.data.model.ThemeId
@@ -38,6 +39,7 @@ class SettingsRepositoryImpl @Inject constructor(
     private companion object {
         val STOP_MEDIA = booleanPreferencesKey("stop_media_playback")
         val FADE_OUT_DURATION = intPreferencesKey("fade_out_duration_seconds")
+        val FADE_OUT_METHOD = stringPreferencesKey("fade_out_method")
         val TRACK_END_METHOD = stringPreferencesKey("track_end_method")
         val TRACK_END_MAX_WAIT = intPreferencesKey("track_end_max_wait_minutes")
         val SCREEN_OFF = booleanPreferencesKey("screen_off")
@@ -98,6 +100,7 @@ class SettingsRepositoryImpl @Inject constructor(
         UserSettings(
             stopMediaPlayback = prefs[STOP_MEDIA] ?: d.stopMediaPlayback,
             fadeOutDurationSeconds = prefs[FADE_OUT_DURATION] ?: d.fadeOutDurationSeconds,
+            fadeOutMethod = FadeOutMethod.fromStorage(prefs[FADE_OUT_METHOD]),
             trackEndMethod = TrackEndMethod.fromStorage(prefs[TRACK_END_METHOD]),
             trackEndMaxWaitMinutes = (prefs[TRACK_END_MAX_WAIT] ?: d.trackEndMaxWaitMinutes)
                 .coerceIn(0, TRACK_END_MAX_WAIT_MINUTES),
@@ -125,6 +128,10 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun updateFadeOutDuration(seconds: Int) {
         dataStore.edit { it[FADE_OUT_DURATION] = seconds }
+    }
+
+    override suspend fun updateFadeOutMethod(method: FadeOutMethod) {
+        dataStore.edit { it[FADE_OUT_METHOD] = method.name }
     }
 
     override suspend fun updateTrackEndMethod(method: TrackEndMethod) {
