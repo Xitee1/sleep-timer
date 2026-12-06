@@ -22,6 +22,16 @@ class ShellUserService(private val context: Context?) : IShellUserService.Stub()
     constructor() : this(null)
 
     override fun destroy() {
+        // Shizuku calls this when our app's process is gone (daemon = false), also
+        // after a crash or force-stop. A fade the app could not remove any more would
+        // keep the other apps' players silent, so remove it before exiting.
+        if (PlayerShaper.fadeApplied) {
+            try {
+                PlayerShaper.reset()
+            } catch (t: Throwable) {
+                Log.e(TAG, "resetting the players failed", t)
+            }
+        }
         exitProcess(0)
     }
 

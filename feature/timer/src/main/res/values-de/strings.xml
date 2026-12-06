@@ -37,7 +37,7 @@
     <string name="fade_out_method_hold_to_change">%1$s · halten zum Ändern</string>
     <string name="fade_out_shizuku_missing">Shizuku-Zugriff fehlt · tippen zum Beheben</string>
     <string name="fade_out_change_method">Methode ändern</string>
-    <string name="fade_out_method_dialog_title">Ausblend-Methode</string>
+    <string name="fade_out_method_dialog_title">Fade-out-Methode</string>
     <string name="fade_out_method_volume_steps_title">Lautstärkestufen</string>
     <string name="fade_out_method_volume_steps_description">Senkt die Medienlautstärke des Systems Stufe für Stufe. Keine Einrichtung nötig, die Stufen können aber hörbar sein.</string>
     <string name="fade_out_method_shizuku_title">Stufenlos über Shizuku</string>

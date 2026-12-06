@@ -45,8 +45,18 @@ internal object PlayerShaper {
         Class.forName("android.media.VolumeShaper\$Operation\$Builder")
     }
 
+    /**
+     * True from the first fade-out until [reset] removed it again. Read by
+     * [ShellUserService.destroy], so a fade that our dying app can no longer remove
+     * doesn't stay in the other apps' players.
+     */
+    @Volatile
+    var fadeApplied = false
+        private set
+
     fun fadeOut(durationMillis: Long, elapsedMillis: Long, skipPlayerIds: IntArray): IntArray? {
         val players = mediaPlayers() ?: return null
+        fadeApplied = true
         val config = fadeOutConfig(durationMillis)
         val xOffset = (elapsedMillis.toFloat() / durationMillis).coerceIn(0f, 1f)
         val operation = operation { setXOffset(xOffset) }
@@ -77,6 +87,7 @@ internal object PlayerShaper {
             val config = shaperConfig(id, floatArrayOf(0f, 1f), floatArrayOf(1f, 1f), 1L)
             for (player in players) apply(player, config, terminate)
         }
+        fadeApplied = false
         return true
     }
 
