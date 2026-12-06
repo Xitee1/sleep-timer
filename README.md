@@ -16,6 +16,8 @@ No accounts, no ads, no trackers, no network access.
 
 - Simple countdown timer with `+step`, `−step` and cancel actions directly
   from the notification (step is configurable, defaults to 5 min)
+- Optional "shake to extend": while a timer runs, shaking the phone adds one
+  step, confirmed by two short vibrations — also with the screen off
 - Shows the exact wall-clock time at which the timer will end
 - Stops audio and video playback across apps at the end of the timer
 - Configurable fade-out duration before playback stops
@@ -54,6 +56,8 @@ No accounts, no ads, no trackers, no network access.
 |---|---|
 | `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_MEDIA_PLAYBACK` | Keeps the countdown running reliably in the background so it fires on time |
 | `POST_NOTIFICATIONS` | Shows the running timer with quick actions (+/− step, cancel) |
+| `VIBRATE` | Confirms a shake-to-extend with two short vibrations — only used if you enable shake to extend |
+| `WAKE_LOCK` | Keeps the CPU awake while a timer runs with shake to extend enabled, so a shake also counts with the screen off |
 | `BIND_DEVICE_ADMIN` (optional, `force-lock` only) | Required by Android to lock the screen when the timer ends — only requested if you pick the Device Admin lock method |
 | Accessibility service (optional) | Locks the screen when the timer ends — only needed if you pick the Accessibility lock method; it does not read any screen content |
 | Notification access (optional) | Reads the length and position of the playing song for "let the song finish" — only needed if you pick the notification access method; it does not read any notification content |
