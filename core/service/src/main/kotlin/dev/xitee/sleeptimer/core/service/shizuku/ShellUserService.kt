@@ -22,6 +22,16 @@ class ShellUserService(private val context: Context?) : IShellUserService.Stub()
     constructor() : this(null)
 
     override fun destroy() {
+        // Shizuku calls this when our app's process is gone (daemon = false), also
+        // after a crash or force-stop. A fade the app could not remove any more would
+        // keep the other apps' players silent, so remove it before exiting.
+        if (PlayerShaper.fadeApplied) {
+            try {
+                PlayerShaper.reset()
+            } catch (t: Throwable) {
+                Log.e(TAG, "resetting the players failed", t)
+            }
+        }
         exitProcess(0)
     }
 
@@ -48,6 +58,32 @@ class ShellUserService(private val context: Context?) : IShellUserService.Stub()
     } catch (t: Throwable) {
         Log.e(TAG, "reading the playing track failed", t)
         null
+    }
+
+    override fun fadeOutPlayers(
+        durationMillis: Long,
+        elapsedMillis: Long,
+        skipPlayerIds: IntArray,
+    ): IntArray? = try {
+        PlayerShaper.fadeOut(durationMillis, elapsedMillis, skipPlayerIds)
+    } catch (t: Throwable) {
+        Log.e(TAG, "fading out the players failed", t)
+        null
+    }
+
+    override fun fadeInPlayers(durationMillis: Long, playerIds: IntArray) {
+        try {
+            PlayerShaper.fadeIn(durationMillis, playerIds)
+        } catch (t: Throwable) {
+            Log.e(TAG, "fading in the players failed", t)
+        }
+    }
+
+    override fun resetPlayers(): Boolean = try {
+        PlayerShaper.reset()
+    } catch (t: Throwable) {
+        Log.e(TAG, "resetting the players failed", t)
+        false
     }
 
     private fun mediaSessionManager(): MediaSessionManager? {

@@ -20,7 +20,10 @@ No accounts, no ads, no trackers, no network access.
   step, confirmed by two short vibrations — also with the screen off
 - Shows the exact wall-clock time at which the timer will end
 - Stops audio and video playback across apps at the end of the timer
-- Configurable fade-out duration before playback stops
+- Configurable fade-out duration before playback stops — the fade either
+  lowers the media volume step by step or, via Shizuku, fades the playing apps
+  out smoothly without touching the system volume (hold the fade-out row to
+  choose; falls back to the volume steps while Shizuku is not ready)
 - Optional "let the song finish": when the timer ends, the current song may
   play to its end before the fade-out starts (configurable maximum wait; the
   song length is read via notification access or Shizuku)
@@ -64,7 +67,7 @@ No accounts, no ads, no trackers, no network access.
 
 The app declares a `ShizukuProvider` so it can talk to
 [Shizuku](https://shizuku.rikka.app/) when you enable the Wi-Fi off,
-Bluetooth off, mobile data off, Shizuku soft lock, or Shizuku song length features. Shizuku is **optional** — the core
+Bluetooth off, mobile data off, Shizuku soft lock, Shizuku song length, or smooth fade-out features. Shizuku is **optional** — the core
 timer works without it, and the provider is dormant until you opt in.
 
 The app does not request the `INTERNET` permission. It cannot connect to any

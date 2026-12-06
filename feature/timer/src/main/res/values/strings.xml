@@ -34,6 +34,14 @@
     <string name="playback_description">Stop audio and video playback</string>
     <string name="fade_out_title">Fade-out duration</string>
     <string name="fade_out_seconds">%d seconds</string>
+    <string name="fade_out_method_hold_to_change">%1$s · hold to change</string>
+    <string name="fade_out_shizuku_missing">Shizuku access missing · tap to fix</string>
+    <string name="fade_out_change_method">Change method</string>
+    <string name="fade_out_method_dialog_title">Fade-out method</string>
+    <string name="fade_out_method_volume_steps_title">Volume steps</string>
+    <string name="fade_out_method_volume_steps_description">Lowers the system media volume step by step. No setup needed, but the steps can be audible.</string>
+    <string name="fade_out_method_shizuku_title">Smooth via Shizuku</string>
+    <string name="fade_out_method_shizuku_description">Fades the playing apps out smoothly via Shizuku. Without Shizuku, the volume steps are used.</string>
     <string name="track_end_title">Let song finish</string>
     <string name="track_end_off">Off</string>
     <string name="track_end_minutes">max. %d min</string>
@@ -51,6 +59,7 @@
     <string name="notification_access_dialog_title">Notification access required</string>
     <string name="notification_access_body_required">To read the song length this way, allow notification access for "SleepTimer song length" in the system settings. SleepTimer only uses it to read the length and position of the playing song and does not read any notification contents.</string>
     <string name="shizuku_feature_track_end">Reading the song length this way requires Shizuku because Android only lets privileged apps see the media sessions of other apps.</string>
+    <string name="shizuku_feature_fade_out">A smooth fade-out requires Shizuku because Android only lets privileged apps change the volume of other apps.</string>
     <string name="step_minutes_title">+/− step</string>
     <string name="step_minutes_value">%d min</string>
     <string name="shake_to_extend_title">Shake to extend</string>

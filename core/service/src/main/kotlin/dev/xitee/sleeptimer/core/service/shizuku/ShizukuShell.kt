@@ -93,6 +93,51 @@ class ShizukuShell @Inject constructor(
         }
     }
 
+    /**
+     * Fades out every player on the media stream not in [skipPlayerIds], starting
+     * [elapsedMillis] into a fade of [durationMillis]. Returns the ids of the players
+     * that carry the fade afterwards, or null when Shizuku or the players are unreachable.
+     */
+    suspend fun fadeOutPlayers(
+        durationMillis: Long,
+        elapsedMillis: Long,
+        skipPlayerIds: IntArray,
+    ): IntArray? = withContext(Dispatchers.IO) {
+        val service = connectedService() ?: return@withContext null
+        try {
+            service.fadeOutPlayers(durationMillis, elapsedMillis, skipPlayerIds)
+        } catch (t: Exception) {
+            boundService = null
+            Log.e(TAG, "fading out the players failed", t)
+            null
+        }
+    }
+
+    /** Ramps the listed players from their current fade level back to full volume. */
+    suspend fun fadeInPlayers(durationMillis: Long, playerIds: IntArray) {
+        withContext(Dispatchers.IO) {
+            val service = connectedService() ?: return@withContext
+            try {
+                service.fadeInPlayers(durationMillis, playerIds)
+            } catch (t: Exception) {
+                boundService = null
+                Log.e(TAG, "fading in the players failed", t)
+            }
+        }
+    }
+
+    /** Removes this app's fades from every player. False when Shizuku or the players are unreachable. */
+    suspend fun resetPlayers(): Boolean = withContext(Dispatchers.IO) {
+        val service = connectedService() ?: return@withContext false
+        try {
+            service.resetPlayers()
+        } catch (t: Exception) {
+            boundService = null
+            Log.e(TAG, "resetting the players failed", t)
+            false
+        }
+    }
+
     /** The bound user service, or null when Shizuku is not ready or binding fails. */
     private suspend fun connectedService(): IShellUserService? {
         if (!shizukuManager.isReady()) {
@@ -164,7 +209,7 @@ class ShizukuShell @Inject constructor(
 
         // Bump when ShellUserService's AIDL or behavior changes — Shizuku replaces
         // a running user service whose version differs.
-        const val USER_SERVICE_VERSION = 4
+        const val USER_SERVICE_VERSION = 5
 
         // The first bind spawns a new process via Shizuku; give it more headroom
         // than a plain command.

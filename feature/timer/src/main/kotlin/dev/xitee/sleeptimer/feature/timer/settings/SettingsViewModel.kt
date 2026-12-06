@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.xitee.sleeptimer.core.data.model.AutoRotateMode
+import dev.xitee.sleeptimer.core.data.model.FadeOutMethod
 import dev.xitee.sleeptimer.core.data.model.ScreenLockMethod
 import dev.xitee.sleeptimer.core.data.model.ThemeId
 import dev.xitee.sleeptimer.core.data.model.TrackEndMethod
@@ -76,6 +77,10 @@ class SettingsViewModel @Inject constructor(
 
     fun updateFadeOutDuration(seconds: Int) {
         viewModelScope.launch { settingsRepository.updateFadeOutDuration(seconds) }
+    }
+
+    fun updateFadeOutMethod(method: FadeOutMethod) {
+        viewModelScope.launch { settingsRepository.updateFadeOutMethod(method) }
     }
 
     fun updateTrackEndMethod(method: TrackEndMethod) {

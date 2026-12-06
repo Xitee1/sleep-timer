@@ -63,15 +63,18 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.xitee.sleeptimer.core.service.shizuku.ShizukuManager
 import dev.xitee.sleeptimer.core.data.model.AutoRotateMode
+import dev.xitee.sleeptimer.core.data.model.FadeOutMethod
 import dev.xitee.sleeptimer.core.data.model.ScreenLockMethod
 import dev.xitee.sleeptimer.core.data.model.TrackEndMethod
 import dev.xitee.sleeptimer.feature.timer.R
 import dev.xitee.sleeptimer.feature.timer.settings.components.AccessibilityRequiredDialog
 import dev.xitee.sleeptimer.feature.timer.settings.components.AutoRotateModeDialog
+import dev.xitee.sleeptimer.feature.timer.settings.components.FadeOutMethodDialog
 import dev.xitee.sleeptimer.feature.timer.settings.components.FadeOutSlider
 import dev.xitee.sleeptimer.feature.timer.settings.components.NotificationAccessRequiredDialog
 import dev.xitee.sleeptimer.feature.timer.settings.components.ScreenLockMethodDialog
 import dev.xitee.sleeptimer.feature.timer.settings.components.labelRes
+import dev.xitee.sleeptimer.feature.timer.settings.components.titleRes
 import dev.xitee.sleeptimer.feature.timer.settings.components.SettingsToggleRow
 import dev.xitee.sleeptimer.feature.timer.settings.components.SettingsTopBar
 import dev.xitee.sleeptimer.feature.timer.settings.components.ShizukuRequiredDialog
@@ -122,6 +125,7 @@ private fun SettingsContent(
     val shizukuBluetoothExplanation = stringResource(R.string.shizuku_feature_bluetooth)
     val shizukuMobileDataExplanation = stringResource(R.string.shizuku_feature_mobile_data)
     val shizukuTrackEndExplanation = stringResource(R.string.shizuku_feature_track_end)
+    val shizukuFadeOutExplanation = stringResource(R.string.shizuku_feature_fade_out)
 
     val context = LocalContext.current
 
@@ -143,6 +147,7 @@ private fun SettingsContent(
     var pendingAccessibilityEnable by remember { mutableStateOf(false) }
     var showAutoRotateDialog by remember { mutableStateOf(false) }
     var showTrackEndMethodDialog by remember { mutableStateOf(false) }
+    var showFadeOutMethodDialog by remember { mutableStateOf(false) }
     var showNotificationAccessDialog by remember { mutableStateOf(false) }
     // Same ON_RESUME hand-off as pendingAccessibilityEnable, for notification access.
     var pendingNotificationAccessEnable by remember { mutableStateOf(false) }
@@ -235,6 +240,19 @@ private fun SettingsContent(
                 }
             },
             onDismiss = { showTrackEndMethodDialog = false },
+        )
+    }
+
+    if (showFadeOutMethodDialog) {
+        FadeOutMethodDialog(
+            selected = uiState.settings.fadeOutMethod,
+            onVolumeStepsSelected = { viewModel.updateFadeOutMethod(FadeOutMethod.VolumeSteps) },
+            onShizukuSelected = {
+                requestWithShizuku(shizukuFadeOutExplanation) {
+                    viewModel.updateFadeOutMethod(FadeOutMethod.Shizuku)
+                }
+            },
+            onDismiss = { showFadeOutMethodDialog = false },
         )
     }
 
@@ -352,9 +370,22 @@ private fun SettingsContent(
                     checked = uiState.settings.stopMediaPlayback,
                     onCheckedChange = { viewModel.updateStopMediaPlayback(it) },
                 )
+                val fadeOutMethod = uiState.settings.fadeOutMethod
+                val fadeOutMethodAvailable = fadeOutMethod != FadeOutMethod.Shizuku ||
+                    uiState.shizukuState == ShizukuManager.State.Ready
                 FadeOutSlider(
                     durationSeconds = uiState.settings.fadeOutDurationSeconds,
+                    methodAvailable = fadeOutMethodAvailable,
+                    description = if (fadeOutMethodAvailable) {
+                        stringResource(
+                            R.string.fade_out_method_hold_to_change,
+                            stringResource(fadeOutMethod.titleRes),
+                        )
+                    } else {
+                        stringResource(R.string.fade_out_shizuku_missing)
+                    },
                     onDurationChanged = { viewModel.updateFadeOutDuration(it) },
+                    onChooseMethod = { showFadeOutMethodDialog = true },
                 )
                 val trackEndMethod = uiState.settings.trackEndMethod
                 val trackEndAvailable = when (trackEndMethod) {

@@ -7,7 +7,7 @@ Features:
 * Simple countdown timer with +/- step buttons and cancel directly from the notification (step is configurable, defaults to 5 minutes)
 * Shows the exact wall-clock time at which the timer will end
 * Stops audio and video playback across apps at the end of the timer
-* Configurable fade-out duration before playback stops
+* Configurable fade-out duration before playback stops — either step by step through the media volume or smoothly via Shizuku
 * Optional screen lock when the timer ends — choose between Device Admin (standard Android lock, credential required to unlock) or Shizuku soft lock (simulates the power button, biometric unlock keeps working)
 * Optional Wi-Fi and Bluetooth off when the timer ends (both via Shizuku, since modern Android blocks apps from toggling these directly)
 * Six built-in themes (Midnight, Ocean, Ember, Light, Basic, AMOLED) with an optional drifting starfield behind the dial

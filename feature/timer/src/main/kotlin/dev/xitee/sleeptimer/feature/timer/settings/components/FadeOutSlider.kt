@@ -1,6 +1,7 @@
 package dev.xitee.sleeptimer.feature.timer.settings.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,10 +27,17 @@ import dev.xitee.sleeptimer.feature.timer.R
 import dev.xitee.sleeptimer.feature.timer.theme.appTheme
 import kotlin.math.roundToInt
 
+/**
+ * Fade-out duration slider. The description names the fade-out method; a long-press
+ * opens the method choice, as does a tap while the chosen method is unavailable.
+ */
 @Composable
 fun FadeOutSlider(
     durationSeconds: Int,
+    methodAvailable: Boolean,
+    description: String,
     onDurationChanged: (Int) -> Unit,
+    onChooseMethod: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val theme = appTheme()
@@ -40,6 +48,11 @@ fun FadeOutSlider(
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 8.dp)
             .clip(RoundedCornerShape(18.dp))
+            .combinedClickable(
+                onClick = { if (!methodAvailable) onChooseMethod() },
+                onLongClick = onChooseMethod,
+                onLongClickLabel = stringResource(R.string.fade_out_change_method),
+            )
             .background(theme.surface1)
             .padding(horizontal = 16.dp, vertical = 12.dp),
     ) {
@@ -56,6 +69,11 @@ fun FadeOutSlider(
                 color = theme.accent,
             )
         }
+        Text(
+            text = description,
+            style = MaterialTheme.typography.bodyMedium,
+            color = theme.textDim,
+        )
         Spacer(modifier = Modifier.height(4.dp))
         Slider(
             value = sliderValue,
