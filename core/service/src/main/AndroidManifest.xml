@@ -4,4 +4,7 @@
     <!-- Confirms a shake-to-extend from the service (ShakeVibrator), also with the screen off. -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Keeps the CPU awake while ShakeDetector listens, so shakes also count with the screen off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
 </manifest>
