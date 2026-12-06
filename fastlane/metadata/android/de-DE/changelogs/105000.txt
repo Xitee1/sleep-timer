@@ -1,0 +1,3 @@
+* Neu: „Schütteln zum Verlängern“ – Handy schütteln verlängert den laufenden Timer um die +/− Schrittweite
+* Neu: Sanfteres Ausblenden ohne große Sprünge bei Lautstärkestufen. Zum Auswählen die Karte „Fade-out-Dauer“ gedrückt halten (Shizuku benötigt).
+* Neu: Unterstützung für Shizuku+

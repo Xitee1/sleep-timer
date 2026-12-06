@@ -1,0 +1,3 @@
+* New: "Shake to extend" – shake the phone to extend the running timer by the +/− step
+* New: smooth fade-out without big volume steps. Hold the "Fade-out duration" card to choose it (requires Shizuku).
+* New: Support for Shizuku+
