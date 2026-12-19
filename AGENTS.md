@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to AI coding assistants working with code in this repository.
 
 ## Build & test commands
 
@@ -70,6 +70,12 @@ The smooth fade-out (`FadeOutMethod.Shizuku`) applies `VolumeShaper`s to other a
 - **No `INTERNET` permission.** The app must never make a network call. Do not add analytics, crash reporting, Firebase, Play Services, ads, or any third-party SDK that opens a socket.
 - **All settings live in DataStore Preferences.** Global settings go in `UserSettings`: add one by extending `UserSettings`, mapping a new `Preferences.Key` in `SettingsRepositoryImpl`, and exposing an `updateX` method. Per-instance or otherwise dynamic config that doesn't fit the one-value-per-setting model may use its own repository over the same DataStore file (see `WidgetConfigRepository`, keyed by `appWidgetId` and pruned in the provider's `onDeleted`) — but never introduce a second storage mechanism.
 - Strings are localized — any user-visible string added to `values/strings.xml` must also be translated in `values-de/strings.xml`.
+
+## Project rules
+
+- **Startup permission warnings:** At app start, warn about a missing permission only if it could keep the timer from stopping playback, so media might keep playing all night. Do not add a startup warning for convenience features. If a feature only works in a reduced way and the timer still stops normally (for example, the current song cannot play to the end because a permission is missing), a hint in the related setting is enough. This keeps the core function reliable and avoids unnecessary warnings.
+- **Settings lists:** When adding entries to a settings list, reuse the existing row with icon, title and description. Do not add extra section headers or separate explanation texts for single entries.
+- **Pull requests from issues or discussions:** Right below the summary, add a separate line: `Fixes #N` for an issue, or `Implements <full discussion URL>` for a discussion. For a discussion, also add a comment there that links the pull request. Closing the discussion is left to the maintainer.
 
 ## Planning docs
 
